@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoyWork - Nền tảng Tuyển dụng Thế hệ Mới</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e85a2a;
+            --dark: #0a0a0a;
+            --dark-card: #1a1a1a;
+            --dark-secondary: #141414;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-light: #cccccc;
+            --gray-border: #2a2a2a;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --gradient-primary: linear-gradient(135deg, #ff6b35 0%, #ff8456 100%);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 132, 86, 0.05) 0%, transparent 50%);
+            z-index: -1;
+            animation: floatGradient 20s ease infinite;
+        }
+
+        @keyframes floatGradient {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.05) rotate(180deg); }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-border);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0.75rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .back-to-feed {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gray-border);
+            border-radius: 100px;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .back-to-feed:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--primary);
+        }
+
+        /* Anchor Navigation */
+        .anchor-nav {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-border);
+            position: fixed;
+            top: 65px;
+            width: 100%;
+            z-index: 999;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(-100%);
+            transition: all 0.3s;
+        }
+
+        .anchor-nav.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .anchor-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .anchor-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .anchor-link {
+            padding: 1rem 1.5rem;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .anchor-link:hover {
+            color: var(--white);
+        }
+
+        .anchor-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 5rem auto 2rem;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-bottom: 4rem;
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .company-logo-hero {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--white);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--gray-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-light);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 100px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tag Ticker */
+        .tag-ticker {
+            overflow: hidden;
+            padding: 1rem 0;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .tag-ticker::before,
+        .tag-ticker::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .tag-ticker::before {
+            left: 0;
+            background: linear-gradient(90deg, #000 0%, transparent 100%);
+        }
+
+        .tag-ticker::after {
+            right: 0;
+            background: linear-gradient(270deg, #000 0%, transparent 100%);
+        }
+
+        .ticker-content {
+            display: flex;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-tag {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 150px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title-icon {
+            font-size: 2.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* Culture Moments Grid */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .moment-card {
+            background: var(--dark-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--gray-border);
+            position: relative;
+        }
+
+        .moment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            border-color: var(--primary);
+        }
+
+        .moment-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .moment-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+        }
+
+        .moment-tag {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            background: rgba(255, 107, 53, 0.9);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .moment-content {
+            padding: 1.25rem;
+        }
+
+        .moment-quote {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--gray-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .moment-action {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Filter Chips */
+        .filter-chips {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--gray-border);
+            border-radius: 100px;
+            color: var(--gray-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-chip:hover,
+        .filter-chip.active {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: var(--white);
+        }
+
+        /* Values Section */
+        .values-chips {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .value-chip {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            border: 2px solid var(--primary);
+            border-radius: 100px;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .value-chip:hover,
+        .value-chip.active {
+            background: var(--gradient-primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .value-detail {
+            display: none;
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 1rem;
+        }
+
+        .value-detail.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .value-example {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .value-example h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .value-example p {
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .proof-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary) 0%, transparent 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+        }
+
+        .timeline-time {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content {
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        .timeline-emoji {
+            font-size: 1.5rem;
+            margin-left: 0.5rem;
+        }
+
+        .timeline-tools {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tool-badge {
+            padding: 0.25rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Rituals Calendar */
+        .rituals-calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--gray-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .calendar-day {
+            background: var(--dark-card);
+            padding: 1.5rem;
+            min-height: 150px;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .calendar-day:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .day-name {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .ritual-item {
+            background: rgba(255, 107, 53, 0.1);
+            border-left: 2px solid var(--primary);
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .ritual-time {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        /* Leadership Card */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .leader-card {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .leader-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .leader-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--white);
+            border: 3px solid var(--primary);
+        }
+
+        .leader-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-role {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .leader-quote {
+            color: var(--gray-light);
+            font-style: italic;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .leader-quote::before {
+            content: '"';
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: -1rem;
+            left: -0.5rem;
+        }
+
+        /* Transparency Board */
+        .transparency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .metric-card {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .metric-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .metric-context {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .metric-trend {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-icon {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: help;
+        }
+
+        /* Voice Card */
+        .voices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .voice-card {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .voice-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .voice-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .voice-info h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .voice-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .voice-quote {
+            color: var(--gray-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .audio-player {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .waveform {
+            flex: 1;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .wave-bar {
+            flex: 1;
+            background: var(--gray-border);
+            border-radius: 2px;
+            transition: all 0.3s;
+            height: 20%;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; height: 40%; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 60%; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; height: 80%; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; height: 60%; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; height: 40%; }
+        .wave-bar:nth-child(7) { animation-delay: 0.6s; height: 20%; }
+
+        @keyframes wave {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; background: var(--primary); }
+        }
+
+        .audio-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Benefits Table */
+        .benefits-table {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .benefit-row {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.5fr;
+            gap: 2rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--gray-border);
+            transition: all 0.3s;
+        }
+
+        .benefit-row:last-child {
+            border-bottom: none;
+        }
+
+        .benefit-row:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .benefit-icon-cell {
+            font-size: 2rem;
+        }
+
+        .benefit-name {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--white);
+        }
+
+        .benefit-desc {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Job Cards */
+        .jobs-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .job-card {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .job-salary {
+            padding: 0.5rem 1.25rem;
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .job-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .job-section h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .job-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--gray-light);
+        }
+
+        .job-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .job-list.not-for li::before {
+            content: '✗';
+            color: #ef4444;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .job-tag {
+            padding: 0.35rem 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            font-size: 0.85rem;
+            color: var(--gray-light);
+        }
+
+        /* AMA Accordion */
+        .accordion {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--gray-border);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255, 107, 53, 0.05);
+        }
+
+        .accordion-question {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-answer {
+            padding: 0 2rem 1.5rem 2rem;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* Office Gallery */
+        .office-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.8) 100%);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            color: var(--white);
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-stats {
+            margin-top: 2rem;
+            color: var(--white);
+            opacity: 0.8;
+        }
+
+        /* Sticky CTA Bar */
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--gray-border);
+            padding: 1rem 2rem;
+            z-index: 999;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .sticky-cta.visible {
+            transform: translateY(0);
+        }
+
+        .sticky-cta-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sticky-cta-info {
+            flex: 1;
+        }
+
+        .sticky-cta-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .sticky-cta-meta {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .sticky-cta-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--gray-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip-content {
+            visibility: hidden;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: var(--dark-card);
+            border: 1px solid var(--gray-border);
+            padding: 1rem;
+            border-radius: var(--radius);
+            width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .tooltip:hover .tooltip-content {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .anchor-nav {
+                display: none;
+            }
+            
+            .moments-grid,
+            .leadership-grid,
+            .voices-grid,
+            .office-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .rituals-calendar {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .sticky-cta-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .sticky-cta-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .sticky-cta-actions .btn {
+                width: 100%;
+            }
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="location.reload()">🚀 JoyWork</div>
+            <div class="back-to-feed" onclick="location.reload()">
+                ← Quay lại trang chủ
+            </div>
+        </div>
+    </nav>
+
+    <!-- Anchor Navigation -->
+    <div class="anchor-nav" id="anchorNav">
+        <div class="anchor-container">
+            <a href="#hero" class="anchor-link active">Tổng quan</a>
+            <a href="#moments" class="anchor-link">Khoảnh khắc</a>
+            <a href="#values" class="anchor-link">Giá trị</a>
+            <a href="#day" class="anchor-link">Một ngày</a>
+            <a href="#rituals" class="anchor-link">Nghi thức</a>
+            <a href="#leadership" class="anchor-link">Lãnh đạo</a>
+            <a href="#transparency" class="anchor-link">Minh bạch</a>
+            <a href="#voices" class="anchor-link">Tiếng nói</a>
+            <a href="#benefits" class="anchor-link">Phúc lợi</a>
+            <a href="#jobs" class="anchor-link">Tuyển dụng</a>
+            <a href="#ama" class="anchor-link">Q&A</a>
+            <a href="#office" class="anchor-link">Văn phòng</a>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="company-logo-hero" style="background: linear-gradient(135deg, #10b981, #34d399)">HP</div>
+            <h1 class="hero-title">Bạn sẽ thuộc về nơi này nếu bạn tin vào sức mạnh của "cho đi"</h1>
+            <p class="hero-subtitle">
+                Chúng tôi không chỉ làm thực phẩm - Chúng tôi tạo nên những khoảnh khắc hạnh phúc cho triệu gia đình Việt
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="document.getElementById('moments').scrollIntoView({behavior: 'smooth'})">
+                    🎬 Xem khoảnh khắc thật
+                </button>
+                <button class="btn btn-glass" onclick="document.getElementById('jobs').scrollIntoView({behavior: 'smooth'})">
+                    💼 Đang tuyển 8 vị trí
+                </button>
+            </div>
+        </section>
+
+        <!-- Tag Ticker -->
+        <div class="tag-ticker">
+            <div class="ticker-content">
+                <span class="ticker-tag">#TônTrọng</span>
+                <span class="ticker-tag">#KiếnTạo</span>
+                <span class="ticker-tag">#ChoLàNhận</span>
+                <span class="ticker-tag">#HọcHỏiMỗiNgày</span>
+                <span class="ticker-tag">#KháchHàngTrọngTâm</span>
+                <span class="ticker-tag">#ĐồngĐội</span>
+                <span class="ticker-tag">#SángTạo</span>
+                <span class="ticker-tag">#BềnVững</span>
+                <!-- Duplicate for seamless loop -->
+                <span class="ticker-tag">#TônTrọng</span>
+                <span class="ticker-tag">#KiếnTạo</span>
+                <span class="ticker-tag">#ChoLàNhận</span>
+                <span class="ticker-tag">#HọcHỏiMỗiNgày</span>
+                <span class="ticker-tag">#KháchHàngTrọngTâm</span>
+                <span class="ticker-tag">#ĐồngĐội</span>
+                <span class="ticker-tag">#SángTạo</span>
+                <span class="ticker-tag">#BềnVững</span>
+            </div>
+        </div>
+
+        <!-- Culture Moments -->
+        <section id="moments" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🎬</span>
+                Khoảnh khắc văn hóa
+            </h2>
+            <p class="section-subtitle">
+                Những câu chuyện thực tế từ hành trình xây dựng văn hóa của chúng tôi
+            </p>
+
+            <div class="filter-chips">
+                <div class="filter-chip active" data-filter="all">Tất cả</div>
+                <div class="filter-chip" data-filter="values">Giá trị</div>
+                <div class="filter-chip" data-filter="rituals">Nghi thức</div>
+                <div class="filter-chip" data-filter="team">Đội nhóm</div>
+            </div>
+
+            <div class="moments-grid">
+                <div class="moment-card" data-category="team" onclick="openMomentModal('team-building')">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=300&fit=crop" class="moment-image" alt="Team Building">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Đội nhóm</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"24 giờ Marathon Hack - Chúng tôi đã cùng nhau tạo ra 5 công thức mới!"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+
+                <div class="moment-card" data-category="values" onclick="openMomentModal('value-respect')">
+                    <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=400&h=300&fit=crop" class="moment-image" alt="Value">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Giá trị: Tôn trọng</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"Khi CEO lắng nghe ý kiến của nhân viên mới và thay đổi quyết định"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+
+                <div class="moment-card" data-category="rituals" onclick="openMomentModal('friday-demo')">
+                    <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=300&fit=crop" class="moment-image" alt="Friday Demo">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Nghi thức: Friday Demo</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"Thứ Sáu hàng tuần - Mọi người chia sẻ điều mới học được"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+
+                <div class="moment-card" data-category="values" onclick="openMomentModal('give-back')">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" class="moment-image" alt="Give Back">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Giá trị: Cho là nhận</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"500 suất ăn mỗi tháng - Chương trình 'Bữa cơm yêu thương'"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+
+                <div class="moment-card" data-category="team" onclick="openMomentModal('new-product')">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" class="moment-image" alt="New Product">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Đội nhóm</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"Ra mắt sản phẩm mới - Từ ý tưởng đến thành phẩm chỉ trong 2 tháng"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+
+                <div class="moment-card" data-category="rituals" onclick="openMomentModal('monthly-lunch')">
+                    <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=300&fit=crop" class="moment-image" alt="Monthly Lunch">
+                    <div class="moment-overlay">
+                        <span class="moment-tag">Nghi thức: Lunch với CEO</span>
+                    </div>
+                    <div class="moment-content">
+                        <p class="moment-quote">"Mỗi tháng, 10 nhân viên được chọn ngẫu nhiên ăn trưa cùng CEO"</p>
+                        <span class="moment-action">→ Xem bằng chứng</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values in Action -->
+        <section id="values" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">💎</span>
+                Giá trị sống động
+            </h2>
+            <p class="section-subtitle">
+                Những giá trị cốt lõi không chỉ là khẩu hiệu - Chúng tôi sống với nó mỗi ngày
+            </p>
+
+            <div class="values-chips">
+                <div class="value-chip active" data-value="respect">Tôn trọng</div>
+                <div class="value-chip" data-value="create">Kiến tạo</div>
+                <div class="value-chip" data-value="give">Cho là nhận</div>
+                <div class="value-chip" data-value="learn">Học hỏi</div>
+            </div>
+
+            <div id="value-respect" class="value-detail active">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Tôn trọng - Lắng nghe và hành động</h3>
+                
+                <div class="value-example">
+                    <h4>Tình huống</h4>
+                    <p>Nhân viên mới đề xuất thay đổi quy trình sản xuất để giảm lãng phí nguyên liệu 15%</p>
+                    <h4>Hành động</h4>
+                    <p>CEO tổ chức họp nghe chi tiết đề xuất, test pilot trong 2 tuần, sau đó triển khai toàn bộ nhà máy</p>
+                    <h4>Kết quả</h4>
+                    <p>Tiết kiệm 200 triệu/tháng, nhân viên được thăng chức và thưởng đột xuất</p>
+                    <span class="proof-link" onclick="openProofModal()">📎 Xem email CEO gửi toàn công ty</span>
+                </div>
+
+                <div class="value-example">
+                    <h4>Tình huống</h4>
+                    <p>Nhân viên phản hồi trong survey ẩn danh về khối lượng họp quá nhiều ảnh hưởng công việc</p>
+                    <h4>Hành động</h4>
+                    <p>Ban lãnh đạo xem xét và quyết định: giảm 40% số cuộc họp, mỗi họp tối đa 30 phút, có agenda rõ ràng</p>
+                    <h4>Kết quả</h4>
+                    <p>Năng suất tăng 25%, mức độ hài lòng trong survey tiếp theo tăng từ 3.5 lên 4.3/5</p>
+                    <span class="proof-link" onclick="openProofModal()">📎 Xem kết quả survey trước/sau</span>
+                </div>
+            </div>
+
+            <div id="value-create" class="value-detail">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Kiến tạo - Dám nghĩ, dám làm</h3>
+                
+                <div class="value-example">
+                    <h4>Tình huống</h4>
+                    <p>Team R&D muốn phát triển dòng sản phẩm organic cao cấp nhưng chi phí cao, rủi ro lớn</p>
+                    <h4>Hành động</h4>
+                    <p>Công ty cấp ngân sách 500 triệu, cho phép thử nghiệm 6 tháng, không trừ KPI nếu thất bại</p>
+                    <h4>Kết quả</h4>
+                    <p>Sau 8 tháng ra mắt thành công, chiếm 15% doanh thu công ty, mở ra phân khúc mới</p>
+                    <span class="proof-link" onclick="openProofModal()">📎 Xem báo cáo dự án</span>
+                </div>
+            </div>
+
+            <div id="value-give" class="value-detail">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Cho là nhận - Đóng góp cho cộng đồng</h3>
+                
+                <div class="value-example">
+                    <h4>Tình huống</h4>
+                    <p>Mùa dịch COVID-19, nhiều gia đình khó khăn không có thu nhập</p>
+                    <h4>Hành động</h4>
+                    <p>Công ty dành 20% sản lượng (500 suất/ngày) hỗ trợ miễn phí cho các khu phong tỏa trong 3 tháng</p>
+                    <h4>Kết quả</h4>
+                    <p>Hỗ trợ 45,000 suất ăn, nhận bằng khen của UBND TP, nhân viên tự hào và gắn kết hơn với công ty</p>
+                    <span class="proof-link" onclick="openProofModal()">📎 Xem ảnh hoạt động & bằng khen</span>
+                </div>
+            </div>
+
+            <div id="value-learn" class="value-detail">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Học hỏi - Không ngừng phát triển</h3>
+                
+                <div class="value-example">
+                    <h4>Tình huống</h4>
+                    <p>Công ty muốn nâng cao kỹ năng quản lý cho các team lead nhưng chưa có chương trình đào tạo</p>
+                    <h4>Hành động</h4>
+                    <p>Mời chuyên gia tổ chức workshop 6 tháng, cấp ngân sách 5 triệu/người/năm cho sách và khóa học online</p>
+                    <h4>Kết quả</h4>
+                    <p>15 team lead hoàn thành khóa học, 3 người thăng tiến lên Manager, turnover giảm từ 12% xuống 5%</p>
+                    <span class="proof-link" onclick="openProofModal()">📎 Xem chương trình đào tạo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Day in the Life -->
+        <section id="day" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">⏰</span>
+                Một ngày làm việc điển hình
+            </h2>
+            <p class="section-subtitle">
+                Trải nghiệm một ngày của Marketing Executive tại Hạnh Phúc
+            </p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">8:30 <span class="timeline-emoji">☕</span></div>
+                    <div class="timeline-content">
+                        <strong>Check-in & Cà phê sáng</strong><br>
+                        Đến văn phòng, lấy ly cà phê miễn phí tại pantry, chào hỏi đồng nghiệp và chuẩn bị tinh thần cho ngày mới
+                        <div class="timeline-tools">
+                            <span class="tool-badge">Slack</span>
+                            <span class="tool-badge">Notion</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">9:00 <span class="timeline-emoji">💪</span></div>
+                    <div class="timeline-content">
+                        <strong>Daily Stand-up 15 phút</strong><br>
+                        Team họp đứng, mỗi người chia sẻ: "Hôm qua làm gì? Hôm nay làm gì? Có khó khăn gì?"
+                        <div class="timeline-tools">
+                            <span class="tool-badge">Google Meet</span>
+                            <span class="tool-badge">Trello</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">9:30 <span class="timeline-emoji">🎨</span></div>
+                    <div class="timeline-content">
+                        <strong>Deep Work - Thiết kế campaign</strong><br>
+                        Tập trung cao độ làm việc, thiết kế content cho chiến dịch Tết, brainstorm với designer
+                        <div class="timeline-tools">
+                            <span class="tool-badge">Figma</span>
+                            <span class="tool-badge">Canva</span>
+                            <span class="tool-badge">ChatGPT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">12:00 <span class="timeline-emoji">🍜</span></div>
+                    <div class="timeline-content">
+                        <strong>Ăn trưa cùng team</strong><br>
+                        Buffet miễn phí tại công ty (3 món chính + 2 món phụ mỗi ngày), vừa ăn vừa trò chuyện thư giãn
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">13:30 <span class="timeline-emoji">📊</span></div>
+                    <div class="timeline-content">
+                        <strong>Họp review số liệu campaign</strong><br>
+                        Phân tích data tuần trước, thảo luận cách tối ưu chi phí quảng cáo
+                        <div class="timeline-tools">
+                            <span class="tool-badge">Google Analytics</span>
+                            <span class="tool-badge">Facebook Ads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">15:00 <span class="timeline-emoji">🎯</span></div>
+                    <div class="timeline-content">
+                        <strong>Collaboration time</strong><br>
+                        Làm việc với Sales team để align thông điệp, với Content team để review bài viết
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">17:00 <span class="timeline-emoji">📝</span></div>
+                    <div class="timeline-content">
+                        <strong>Tổng kết & lên kế hoạch ngày mai</strong><br>
+                        Update tiến độ lên Notion, note những việc cần làm ngày mai, check email cuối cùng
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-time">17:30 <span class="timeline-emoji">🏃</span></div>
+                    <div class="timeline-content">
+                        <strong>Tan làm hoặc tham gia hoạt động</strong><br>
+                        Thứ 3, 5: Lớp Yoga miễn phí<br>
+                        Thứ 6: Happy hour với đồ uống & snacks
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rituals & Cadences -->
+        <section id="rituals" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🔁</span>
+                Nghi thức & Nhịp điệu
+            </h2>
+            <p class="section-subtitle">
+                Những hoạt động định kỳ tạo nên văn hóa đặc trưng của Hạnh Phúc
+            </p>
+
+            <div class="rituals-calendar">
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Hai</div>
+                    <div class="ritual-item">
+                        All-hands Meeting
+                        <div class="ritual-time">9:00 - Hàng tháng</div>
+                    </div>
+                    <div class="ritual-item">
+                        Team Stand-up
+                        <div class="ritual-time">9:00 - Mỗi ngày</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Ba</div>
+                    <div class="ritual-item">
+                        Yoga Class
+                        <div class="ritual-time">17:30 - Hàng tuần</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Tư</div>
+                    <div class="ritual-item">
+                        1-on-1 với Manager
+                        <div class="ritual-time">Theo lịch cá nhân</div>
+                    </div>
+                    <div class="ritual-item">
+                        Lunch với CEO
+                        <div class="ritual-time">12:00 - Hàng tháng</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Năm</div>
+                    <div class="ritual-item">
+                        Yoga Class
+                        <div class="ritual-time">17:30 - Hàng tuần</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Sáu</div>
+                    <div class="ritual-item">
+                        Friday Demo
+                        <div class="ritual-time">16:00 - Hàng tuần</div>
+                    </div>
+                    <div class="ritual-item">
+                        Happy Hour
+                        <div class="ritual-time">17:00 - Hàng tuần</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Thứ Bảy</div>
+                    <div class="ritual-item" style="background: rgba(16, 185, 129, 0.1); border-color: #10b981;">
+                        Volunteer Day
+                        <div class="ritual-time">Tùy chọn - Hàng tháng</div>
+                    </div>
+                </div>
+
+                <div class="calendar-day">
+                    <div class="day-name">Chủ Nhật</div>
+                    <div style="color: var(--gray); font-size: 0.9rem; padding-top: 1rem;">
+                        Nghỉ ngơi & nạp năng lượng! 🌴
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(255, 107, 53, 0.05); border-left: 3px solid var(--primary); border-radius: 8px;">
+                <h4 style="color: var(--primary); margin-bottom: 0.75rem;">💡 Tại sao chúng tôi duy trì những nghi thức này?</h4>
+                <p style="color: var(--gray-light); line-height: 1.6;">
+                    Mỗi nghi thức đều có mục đích rõ ràng: All-hands để đồng bộ thông tin, 1-on-1 để lắng nghe cá nhân, 
+                    Friday Demo để học hỏi lẫn nhau, Happy Hour để kết nối... Chúng tạo nên nhịp điệu ổn định và 
+                    văn hóa cởi mở, minh bạch.
+                </p>
+            </div>
+        </section>
+
+        <!-- Leadership Notes -->
+        <section id="leadership" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🧭</span>
+                Lời nhắn từ Ban lãnh đạo
+            </h2>
+            <p class="section-subtitle">
+                Chia sẻ thẳng thắn về hành trình xây dựng văn hóa và định hướng tương lai
+            </p>
+
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">NM</div>
+                    <div class="leader-name">Nguyễn Văn Minh</div>
+                    <div class="leader-role">CEO & Founder</div>
+                    <p class="leader-quote">
+                        Thành công của Hạnh Phúc là khi mỗi nhân viên cảm thấy hạnh phúc mỗi ngày đến làm việc. 
+                        Chúng ta không chỉ tạo ra sản phẩm tốt, mà còn tạo ra môi trường làm việc tốt.
+                    </p>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">TH</div>
+                    <div class="leader-name">Trần Thu Hà</div>
+                    <div class="leader-role">COO</div>
+                    <p class="leader-quote">
+                        Chúng tôi xây dựng quy trình, nhưng luôn linh hoạt vì con người. 
+                        Mỗi quyết định đều cân nhắc: "Điều này có tốt cho nhân viên không?"
+                    </p>
+                </div>
+
+                <div class="leader-card">
+                    <div class="leader-avatar" style="background: linear-gradient(135deg, #ec4899, #f472b6);">LD</div>
+                    <div class="leader-name">Lê Minh Đức</div>
+                    <div class="leader-role">Head of People</div>
+                    <p class="leader-quote">
+                        Văn hóa không phải thứ chúng ta nói, mà là thứ chúng ta làm mỗi ngày. 
+                        Từ cách chúng ta tuyển dụng, đào tạo đến cách ra quyết định - tất cả đều phản ánh giá trị cốt lõi.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: var(--dark-card); border: 1px solid var(--gray-border); border-radius: var(--radius-lg); padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">📝 Cập nhật từ CEO (Tháng 10/2024)</h3>
+                <p style="color: var(--gray-light); line-height: 1.8; margin-bottom: 1rem;">
+                    Chào toàn thể đội ngũ Hạnh Phúc,<br><br>
+                    
+                    Tuần trước, chúng ta đã đưa ra một quyết định lớn: <strong style="color: var(--primary);">chuyển sang tuần làm việc 4.5 ngày</strong> 
+                    (sáng thứ Bảy nghỉ). Đây không phải quyết định dễ dàng, nhưng sau khi lắng nghe phản hồi từ 150+ nhân viên 
+                    trong survey, chúng tôi tin rằng đây là điều đúng đắn.<br><br>
+                    
+                    Dữ liệu cho thấy: 78% nhân viên mong muốn có thêm thời gian cho gia đình và bản thân. Chúng tôi đã test pilot 
+                    trong 2 tháng và kết quả rất tích cực: năng suất không giảm, mà còn tăng 12% nhờ tinh thần làm việc tốt hơn.<br><br>
+                    
+                    Đây là cam kết của chúng tôi: <strong>Luôn lắng nghe và hành động vì nhân viên</strong>.<br><br>
+                    
+                    Nguyễn Văn Minh - CEO
+                </p>
+                <span class="proof-link" onclick="openProofModal()">📎 Xem kết quả survey & báo cáo pilot đầy đủ</span>
+            </div>
+        </section>
+
+        <!-- Transparency Board -->
+        <section id="transparency" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">📊</span>
+                Bảng minh bạch
+            </h2>
+            <p class="section-subtitle">
+                Những con số thực tế về tổ chức - Cập nhật Quý 3/2024
+            </p>
+
+            <div class="transparency-grid">
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>Tỉ lệ nghỉ việc tự nguyện</strong><br>
+                        Phần trăm nhân viên tự nguyện nghỉ việc trong 12 tháng. 
+                        Ngành F&B trung bình 15-20%. Dưới 8% được xem là rất tốt.
+                    </div>
+                    <div class="metric-trend">↓</div>
+                    <div class="metric-value">5%</div>
+                    <div class="metric-label">Tỉ lệ nghỉ việc</div>
+                    <div class="metric-context">Giảm từ 8% năm trước</div>
+                </div>
+
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>eNPS (Employee Net Promoter Score)</strong><br>
+                        Thang điểm từ -100 đến +100 đo mức độ nhân viên sẵn sàng giới thiệu công ty. 
+                        Điểm >30 là tốt, >50 là xuất sắc.
+                    </div>
+                    <div class="metric-trend">↑</div>
+                    <div class="metric-value">52</div>
+                    <div class="metric-label">Điểm eNPS</div>
+                    <div class="metric-context">Khảo sát 180 nhân viên</div>
+                </div>
+
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>Tỉ lệ nữ</strong><br>
+                        Phần trăm nhân viên nữ trong toàn công ty. 
+                        Chúng tôi cam kết môi trường làm việc đa dạng và bình đẳng giới.
+                    </div>
+                    <div class="metric-trend">↑</div>
+                    <div class="metric-value">45%</div>
+                    <div class="metric-label">Tỉ lệ nữ</div>
+                    <div class="metric-context">Trong đó 35% vị trí quản lý</div>
+                </div>
+
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>Thời gian thăng tiến</strong><br>
+                        Số năm trung bình từ khi vào làm đến khi được thăng chức lần đầu.
+                        Nhanh hơn 30% so với ngành.
+                    </div>
+                    <div class="metric-value">1.8</div>
+                    <div class="metric-label">Năm để thăng tiến</div>
+                    <div class="metric-context">Trung bình toàn công ty</div>
+                </div>
+
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>Giờ OT trung bình/tháng</strong><br>
+                        Số giờ làm thêm ngoài 8h/ngày. Chúng tôi không khuyến khích OT và 
+                        trả lương OT đầy đủ theo luật.
+                    </div>
+                    <div class="metric-trend">✓</div>
+                    <div class="metric-value">2h</div>
+                    <div class="metric-label">OT/tháng</div>
+                    <div class="metric-context">Duy trì ổn định dưới 3h</div>
+                </div>
+
+                <div class="metric-card tooltip">
+                    <div class="info-icon">ℹ</div>
+                    <div class="tooltip-content">
+                        <strong>Mức độ hài lòng</strong><br>
+                        Điểm trung bình từ khảo sát hàng quý về mức độ hài lòng chung với công ty.
+                        Thang điểm 1-5.
+                    </div>
+                    <div class="metric-trend">↑</div>
+                    <div class="metric-value">4.3/5</div>
+                    <div class="metric-label">Mức độ hài lòng</div>
+                    <div class="metric-context">Survey tháng 9/2024</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <h4 style="color: #ef4444; margin-bottom: 0.5rem;">⚠️ Ranh giới đỏ</h4>
+                <p style="color: var(--gray-light); font-size: 0.9rem;">
+                    Chúng tôi coi: Turnover >12%, eNPS <20, OT >5h/tháng là ranh giới đỏ. 
+                    Nếu vượt qua, Ban lãnh đạo sẽ họp khẩn cấp và có kế hoạch hành động trong 7 ngày.
+                </p>
+            </div>
+
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 255, 255, 0.02); border-radius: 8px;">
+                <p style="color: var(--gray); font-size: 0.85rem; font-style: italic;">
+                    * Lưu ý: Các định nghĩa chỉ số có thể khác nhau giữa các công ty. 
+                    Không nên so sánh trực tiếp nếu không cùng phương pháp đo lường.
+                </p>
+            </div>
+        </section>
+
+        <!-- Voices -->
+        <section id="voices" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🎤</span>
+                Tiếng nói nhân viên
+            </h2>
+            <p class="section-subtitle">
+                Lắng nghe những chia sẻ thật từ chính người trong cuộc
+            </p>
+
+            <div class="voices-grid">
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">MT</div>
+                        <div class="voice-info">
+                            <h4>Mai Thu Trang</h4>
+                            <div class="voice-role">Marketing Executive • 2 năm</div>
+                        </div>
+                    </div>
+                    <p class="voice-quote">
+                        "Điều tôi yêu thích nhất là không khí cởi mở. Tôi có thể đề xuất ý tưởng với CEO trong buổi 
+                        Lunch tháng và thực sự được lắng nghe. Ý tưởng campaign Tết của tôi đã được chọn và triển khai!"
+                    </p>
+                    <div class="audio-player">
+                        <button class="play-btn" onclick="toggleAudio(this)">▶</button>
+                        <div class="waveform">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <span class="audio-time">0:28</span>
+                    </div>
+                </div>
+
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">NĐ</div>
+                        <div class="voice-info">
+                            <h4>Nguyễn Tuấn Đạt</h4>
+                            <div class="voice-role">Production Manager • 4 năm</div>
+                        </div>
+                    </div>
+                    <p class="voice-quote">
+                        "Tôi bắt đầu từ vị trí nhân viên sản xuất, giờ là Manager. Công ty thực sự tạo cơ hội cho người 
+                        có năng lực. Và điều quan trọng: họ đầu tư đào tạo, không để tôi tự bơi."
+                    </p>
+                    <div class="audio-player">
+                        <button class="play-btn" onclick="toggleAudio(this)">▶</button>
+                        <div class="waveform">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <span class="audio-time">0:35</span>
+                    </div>
+                </div>
+
+                <div class="voice-card">
+                    <div class="voice-header">
+                        <div class="voice-avatar" style="background: linear-gradient(135deg, #ec4899, #f472b6);">LH</div>
+                        <div class="voice-info">
+                            <h4>Lê Thị Hương</h4>
+                            <div class="voice-role">Sales Lead • 3 năm</div>
+                        </div>
+                    </div>
+                    <p class="voice-quote">
+                        "Là một bà mẹ đơn thân, tôi trân trọng chính sách linh hoạt của công ty. Tôi có thể đón con đúng giờ 
+                        mà vẫn hoàn thành KPI. Work-life balance ở đây không phải khẩu hiệu suông."
+                    </p>
+                    <div class="audio-player">
+                        <button class="play-btn" onclick="toggleAudio(this)">▶</button>
+                        <div class="waveform">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                        <span class="audio-time">0:32</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits & Workstyle -->
+        <section id="benefits" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🎁</span>
+                Phúc lợi & Phong cách làm việc
+            </h2>
+            <p class="section-subtitle">
+                Những quyền lợi cụ thể và lý do chúng tồn tại
+            </p>
+
+            <div class="benefits-table">
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">💰</div>
+                    <div>
+                        <div class="benefit-name">Lương thưởng cạnh tranh</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Nhân viên xứng đáng được trả công xứng đáng<br>
+                            <strong>Cách nhận:</strong> Lương tháng 13 + Thưởng KPI hàng quý + Thưởng hiệu suất doanh thu
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> KPI được thiết lập cùng với Manager, không áp đặt từ trên xuống
+                    </div>
+                </div>
+
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">🏥</div>
+                    <div>
+                        <div class="benefit-name">Bảo hiểm toàn diện</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Sức khỏe là nền tảng của mọi thành công<br>
+                            <strong>Cách nhận:</strong> BHXH đầy đủ + BH sức khỏe Bảo Việt (gói 50 triệu) cho NV & người thân
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> Bảo hiểm có hiệu lực ngay từ ngày đầu tiên
+                    </div>
+                </div>
+
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">⏰</div>
+                    <div>
+                        <div class="benefit-name">Linh hoạt thời gian</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Tin vào kết quả hơn là thời gian ngồi bàn<br>
+                            <strong>Cách nhận:</strong> Check-in 8h-9h30, 2 ngày WFH/tháng, tuần làm 4.5 ngày (sáng T7 nghỉ)
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> Cần thông báo trước 1 ngày nếu WFH
+                    </div>
+                </div>
+
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">🎓</div>
+                    <div>
+                        <div class="benefit-name">Đào tạo & Phát triển</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Nhân viên phát triển = Công ty phát triển<br>
+                            <strong>Cách nhận:</strong> Ngân sách 5 triệu/năm cho khóa học, sách, hội thảo (không giới hạn nếu liên quan trực tiếp công việc)
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> Đăng ký qua cổng nội bộ, phê duyệt trong 3 ngày
+                    </div>
+                </div>
+
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">🍜</div>
+                    <div>
+                        <div class="benefit-name">Ăn trưa miễn phí</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Bữa trưa chất lượng = năng suất chiều cao<br>
+                            <strong>Cách nhận:</strong> Buffet miễn phí mỗi ngày, 3 món chính + 2 món phụ + hoa quả, menu đa dạng
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> Có lựa chọn chay, ăn kiêng
+                    </div>
+                </div>
+
+                <div class="benefit-row">
+                    <div class="benefit-icon-cell">🎉</div>
+                    <div>
+                        <div class="benefit-name">Hoạt động & Sự kiện</div>
+                        <div class="benefit-desc">
+                            <strong>Vì sao:</strong> Kết nối tạo nên đội nhóm gắn bó<br>
+                            <strong>Cách nhận:</strong> Du lịch hè, Year-end party, Monthly birthday, Yoga 2 buổi/tuần, Happy hour thứ 6
+                        </div>
+                    </div>
+                    <div class="benefit-desc">
+                        <strong>Lưu ý:</strong> Du lịch hè cho NV full-time >6 tháng
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1.5rem; background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; border-radius: 8px;">
+                <h4 style="color: #ef4444; margin-bottom: 0.75rem;">⚠️ Điểm chưa hoàn hảo</h4>
+                <p style="color: var(--gray-light); line-height: 1.6; margin-bottom: 0.75rem;">
+                    <strong>Quy trình onboarding còn mới:</strong> Chúng tôi đang hoàn thiện chương trình đào tạo cho nhân viên mới. 
+                    Hiện tại mỗi người mới sẽ có buddy để hỗ trợ, nhưng chưa có tài liệu chuẩn hóa.<br><br>
+                    <strong>Cách khắc phục:</strong> Đang xây dựng Onboarding Handbook, dự kiến hoàn thành Q4/2024
+                </p>
+            </div>
+        </section>
+
+        <!-- Hiring Now -->
+        <section id="jobs" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">💼</span>
+                Đang tuyển dụng
+            </h2>
+            <p class="section-subtitle">
+                Tìm vị trí phù hợp với bạn - Chúng tôi đang mở rộng đội ngũ
+            </p>
+
+            <div class="jobs-grid">
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Marketing Manager</div>
+                            <div class="job-meta">📍 Hà Nội • ⏰ Full-time • 💼 3+ năm kinh nghiệm</div>
+                        </div>
+                        <div class="job-salary">18-25M</div>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>✅ BẠN CẦN CÓ</h4>
+                        <ul class="job-list">
+                            <li>3+ năm kinh nghiệm Marketing, ưu tiên ngành F&B/FMCG</li>
+                            <li>Kinh nghiệm quản lý team 3-5 người</li>
+                            <li>Thành thạo Digital Marketing (Facebook Ads, Google Ads, SEO)</li>
+                            <li>Tư duy chiến lược và phân tích dữ liệu tốt</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>🎯 ĐIỂM CỘNG NẾU BẠN CÓ</h4>
+                        <ul class="job-list">
+                            <li>Kinh nghiệm làm việc với influencer/KOL</li>
+                            <li>Biết thiết kế cơ bản (Canva, Figma)</li>
+                            <li>Đam mê ẩm thực & văn hóa Việt</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>❌ KHÔNG DÀNH CHO BẠN NẾU</h4>
+                        <ul class="job-list not-for">
+                            <li>Bạn thích làm việc một mình, không thích teamwork</li>
+                            <li>Bạn không thoải mái với môi trường thay đổi nhanh</li>
+                            <li>Bạn chỉ muốn làm theo quy trình cũ, không muốn thử nghiệm mới</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-tags">
+                        <span class="job-tag">Marketing Strategy</span>
+                        <span class="job-tag">Brand Management</span>
+                        <span class="job-tag">Digital Marketing</span>
+                        <span class="job-tag">Team Management</span>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="applyJob('marketing-manager')">
+                        Ứng tuyển ngay →
+                    </button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Sales Executive - Kênh B2B</div>
+                            <div class="job-meta">📍 Hà Nội & HCM • ⏰ Full-time • 💼 1-2 năm kinh nghiệm</div>
+                        </div>
+                        <div class="job-salary">12-18M + KPI</div>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>✅ BẠN CẦN CÓ</h4>
+                        <ul class="job-list">
+                            <li>1-2 năm kinh nghiệm B2B Sales (siêu thị, nhà hàng, khách sạn)</li>
+                            <li>Kỹ năng đàm phán và thuyết phục tốt</li>
+                            <li>Chủ động, năng động, không ngại thách thức</li>
+                            <li>Có phương tiện đi lại (công ty hỗ trợ xăng)</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>🎯 ĐIỂM CỘNG NẾU BẠN CÓ</h4>
+                        <ul class="job-list">
+                            <li>Có sẵn mối quan hệ với các siêu thị/chuỗi nhà hàng</li>
+                            <li>Kinh nghiệm ngành F&B</li>
+                            <li>Thành thạo tiếng Anh</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>❌ KHÔNG DÀNH CHO BẠN NẾU</h4>
+                        <ul class="job-list not-for">
+                            <li>Bạn chỉ muốn ngồi văn phòng, không thích gặp khách hàng</li>
+                            <li>Bạn không chịu được áp lực doanh số</li>
+                            <li>Bạn cần lương cứng cao, không thích lương theo KPI</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-tags">
+                        <span class="job-tag">B2B Sales</span>
+                        <span class="job-tag">Negotiation</span>
+                        <span class="job-tag">Account Management</span>
+                        <span class="job-tag">F&B Knowledge</span>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="applyJob('sales-executive')">
+                        Ứng tuyển ngay →
+                    </button>
+                </div>
+
+                <div class="job-card">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">HR Specialist - Talent Acquisition</div>
+                            <div class="job-meta">📍 Hà Nội • ⏰ Full-time • 💼 2+ năm kinh nghiệm</div>
+                        </div>
+                        <div class="job-salary">15-20M</div>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>✅ BẠN CẦN CÓ</h4>
+                        <ul class="job-list">
+                            <li>2+ năm kinh nghiệm tuyển dụng, ưu tiên mass recruitment</li>
+                            <li>Kinh nghiệm tuyển dụng vị trí từ nhân viên đến Manager</li>
+                            <li>Am hiểu các kênh tuyển dụng (JobStreet, LinkedIn, Facebook...)</li>
+                            <li>Kỹ năng phỏng vấn và đánh giá ứng viên tốt</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>🎯 ĐIỂM CỘNG NẾU BẠN CÓ</h4>
+                        <ul class="job-list">
+                            <li>Kinh nghiệm xây dựng Employer Branding</li>
+                            <li>Biết sử dụng ATS (Applicant Tracking System)</li>
+                            <li>Đam mê văn hóa doanh nghiệp</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-section">
+                        <h4>❌ KHÔNG DÀNH CHO BẠN NẾU</h4>
+                        <ul class="job-list not-for">
+                            <li>Bạn chỉ muốn đăng tin và đợi ứng viên tự ứng tuyển</li>
+                            <li>Bạn không thích giao tiếp nhiều và xây dựng mối quan hệ</li>
+                            <li>Bạn không quan tâm đến trải nghiệm của ứng viên</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-tags">
+                        <span class="job-tag">Recruitment</span>
+                        <span class="job-tag">Talent Acquisition</span>
+                        <span class="job-tag">Employer Branding</span>
+                        <span class="job-tag">Interviewing</span>
+                    </div>
+
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;" onclick="applyJob('hr-specialist')">
+                        Ứng tuyển ngay →
+                    </button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-glass" onclick="alert('Xem 5 vị trí khác đang tuyển')">
+                    Xem tất cả 8 vị trí đang tuyển →
+                </button>
+            </div>
+        </section>
+
+        <!-- AMA -->
+        <section id="ama" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">❓</span>
+                Hỏi gì cũng trả lời
+            </h2>
+            <p class="section-subtitle">
+                Những câu hỏi thường gặp được trả lời thẳng thắn
+            </p>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Khối lượng công việc & OT ra sao? Có phải làm cuối tuần không?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            Chúng tôi không khuyến khích OT. Trung bình mỗi nhân viên OT ~2 giờ/tháng (có tháng không OT). 
+                            Cuối tuần hầu như không làm, trừ sự kiện đặc biệt (sẽ có bù ngày nghỉ).<br><br>
+                            Nếu phải OT, chúng tôi trả thêm + cho nghỉ bù theo đúng luật. Chính sách OT chi tiết có trong handbook.
+                            <br><br>
+                            <span class="proof-link" onclick="openProofModal()">📎 Xem dữ liệu OT trung bình 12 tháng qua</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Lộ trình thăng tiến tại đây thế nào?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            Chúng tôi có lộ trình rõ ràng: Staff → Senior → Lead → Manager. Thời gian trung bình 1.8 năm để lên Senior, 
+                            3-4 năm để lên Manager nếu có năng lực.<br><br>
+                            Mỗi 6 tháng có đánh giá hiệu suất và review lộ trình cá nhân với Manager. Thăng tiến dựa trên năng lực 
+                            thực tế, không phải thâm niên.<br><br>
+                            Ví dụ thực tế: Tuấn Đạt vào làm nhân viên sản xuất, 4 năm sau là Production Manager.
+                            <br><br>
+                            <span class="proof-link" onclick="openProofModal()">📎 Xem Career Path Framework đầy đủ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Văn hóa feedback có thực sự an toàn không?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            Có. Chúng tôi có 3 cơ chế feedback:<br><br>
+                            1️⃣ <strong>Survey ẩn danh hàng quý:</strong> Không ai biết bạn trả lời gì, kể cả HR<br>
+                            2️⃣ <strong>1-on-1 với Manager:</strong> 30 phút mỗi 2 tuần, không có KPI trong cuộc họp này<br>
+                            3️⃣ <strong>Lunch với CEO:</strong> 10 người/tháng được chọn ngẫu nhiên, nói thẳng mọi thứ<br><br>
+                            
+                            Ví dụ thực tế: Trong survey Q2/2024, có phản hồi về "họp quá nhiều". Ban lãnh đạo đã giảm 40% số cuộc họp 
+                            ngay trong tháng sau.<br><br>
+                            <span class="proof-link" onclick="openProofModal()">📎 Xem kết quả survey & hành động khắc phục</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Điểm gì ở công ty mà nhân viên chưa hài lòng?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            Dựa trên survey gần nhất, 3 điểm cần cải thiện:<br><br>
+                            1️⃣ <strong>Onboarding chưa chuẩn:</strong> Nhân viên mới cảm thấy thiếu hướng dẫn. 
+                            → Đang làm handbook, dự kiến Q4/2024<br><br>
+                            2️⃣ <strong>Công cụ làm việc còn cũ:</strong> Một số bộ phận phàn nàn laptop chậm. 
+                            → Đã duyệt ngân sách mua mới cho 50 máy<br><br>
+                            3️⃣ <strong>Communication giữa các team:</strong> Thỉnh thoảng thiếu đồng bộ. 
+                            → Triển khai Slack và weekly cross-team sync<br><br>
+                            
+                            Chúng tôi tin rằng minh bạch về điểm yếu là cách để cải thiện.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Quy trình tuyển dụng mất bao lâu?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            <strong>Quy trình 4 vòng, tổng thời gian 2-3 tuần:</strong><br><br>
+                            🔹 <strong>Vòng 1:</strong> Nộp CV → HR review (3 ngày)<br>
+                            🔹 <strong>Vòng 2:</strong> Phỏng vấn HR (30 phút) - Hiểu về bạn & giới thiệu công ty<br>
+                            🔹 <strong>Vòng 3:</strong> Phỏng vấn chuyên môn với Manager (60 phút) - Có thể có bài test thực tế<br>
+                            🔹 <strong>Vòng 4:</strong> Gặp Director/CEO (30 phút) - Văn hóa fit, trao đổi offer<br><br>
+                            
+                            Chúng tôi cam kết phản hồi sau mỗi vòng trong 3 ngày làm việc.<br><br>
+                            <span class="proof-link" onclick="openProofModal()">📎 Xem chi tiết quy trình & tips để pass phỏng vấn</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Công ty có chính sách DEI (Đa dạng & Hòa nhập) không?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            Có. Chúng tôi cam kết:<br><br>
+                            ✅ 45% nhân viên là nữ, trong đó 35% ở vị trí quản lý<br>
+                            ✅ Không phân biệt tuổi tác (nhân viên từ 22-55 tuổi)<br>
+                            ✅ Cơ hội bình đẳng cho người khuyết tật (hiện có 3 nhân viên)<br>
+                            ✅ Không hỏi về tình trạng hôn nhân/thai sản trong phỏng vấn<br><br>
+                            
+                            Chúng tôi tuyển dụng dựa trên năng lực, không phân biệt giới tính, tuổi tác hay hoàn cảnh.<br><br>
+                            <span class="proof-link" onclick="openProofModal()">📎 Xem Diversity Report 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-question">Thời gian thử việc và chế độ trong thử việc ra sao?</div>
+                        <div class="accordion-icon">↓</div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-answer">
+                            <strong>Thử việc 2 tháng</strong> (có thể rút ngắn nếu xuất sắc):<br><br>
+                            💰 Lương thử việc: 85% lương chính thức<br>
+                            🏥 Bảo hiểm: Có đầy đủ từ ngày 1<br>
+                            🍜 Ăn trưa: Miễn phí như nhân viên chính thức<br>
+                            📚 Đào tạo: Có buddy mentor riêng<br><br>
+                            
+                            Đánh giá thử việc vào tuần thứ 6 và tuần thứ 8. Nếu pass → ký HĐLĐ chính thức + tăng lương full.<br><br>
+                            <strong>Lưu ý:</strong> Nếu không pass, chúng tôi sẽ thông báo rõ lý do và góp ý để bạn cải thiện.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Office Tour -->
+        <section id="office" class="section">
+            <h2 class="section-title">
+                <span class="section-title-icon">🏢</span>
+                Khám phá văn phòng
+            </h2>
+            <p class="section-subtitle">
+                Không gian làm việc thực tế của chúng tôi
+            </p>
+
+            <div class="office-gallery">
+                <div class="gallery-item" onclick="openGallery(0)">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=300&fit=crop" class="gallery-image" alt="Open workspace">
+                    <div class="gallery-caption">Khu vực làm việc mở - 500m²</div>
+                </div>
+
+                <div class="gallery-item" onclick="openGallery(1)">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&h=300&fit=crop" class="gallery-image" alt="Meeting room">
+                    <div class="gallery-caption">Phòng họp "Tôn trọng"</div>
+                </div>
+
+                <div class="gallery-item" onclick="openGallery(2)">
+                    <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=300&fit=crop" class="gallery-image" alt="Pantry">
+                    <div class="gallery-caption">Pantry & Khu ăn trưa</div>
+                </div>
+
+                <div class="gallery-item" onclick="openGallery(3)">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" class="gallery-image" alt="Chill zone">
+                    <div class="gallery-caption">Góc thư giãn & PS5</div>
+                </div>
+
+                <div class="gallery-item" onclick="openGallery(4)">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=300&fit=crop" class="gallery-image" alt="Library">
+                    <div class="gallery-caption">Thư viện & Khu đọc sách</div>
+                </div>
+
+                <div class="gallery-item" onclick="openGallery(5)">
+                    <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=300&fit=crop" class="gallery-image" alt="Rooftop">
+                    <div class="gallery-caption">Sân thượng view thành phố</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn btn-glass" onclick="alert('Chức năng tour 360° đang phát triển')">
+                    🔄 Xem tour văn phòng 360°
+                </button>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2 class="cta-title">Sẵn sàng tham gia hành trình cùng chúng tôi?</h2>
+            <p class="cta-subtitle">
+                Hãy xem các vị trí đang tuyển và tìm cơ hội phù hợp với bạn
+            </p>
+            <div class="cta-actions">
+                <button class="btn btn-glass" onclick="alert('Bạn đã theo dõi công ty! Sẽ nhận thông báo về bài viết & job mới.')">
+                    ✓ Theo dõi công ty
+                </button>
+                <button class="btn btn-glass" onclick="alert('Đăng ký thành công! Chúng tôi sẽ liên hệ để hẹn lịch tham quan.')">
+                    📅 Đăng ký tham quan văn phòng
+                </button>
+                <button class="btn btn-glass" onclick="document.getElementById('jobs').scrollIntoView({behavior: 'smooth'})">
+                    💼 Xem vị trí tuyển dụng
+                </button>
+            </div>
+            <div class="cta-stats">
+                📊 2,450 người đã theo dõi • 127 lượt tham quan văn phòng trong năm qua
+            </div>
+        </section>
+    </div>
+
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta" id="stickyCta">
+        <div class="sticky-cta-content">
+            <div class="sticky-cta-info">
+                <div class="sticky-cta-title">Công ty CP Thực phẩm Hạnh Phúc</div>
+                <div class="sticky-cta-meta">8 vị trí đang tuyển • 200+ nhân viên</div>
+            </div>
+            <div class="sticky-cta-actions">
+                <button class="btn btn-glass" onclick="alert('Đã theo dõi công ty!')">Theo dõi</button>
+                <button class="btn btn-primary" onclick="document.getElementById('jobs').scrollIntoView({behavior: 'smooth'})">
+                    Xem việc làm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Chi tiết</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Anchor navigation
+        const anchorNav = document.getElementById('anchorNav');
+        const anchorLinks = document.querySelectorAll('.anchor-link');
+        
+        window.addEventListener('scroll', () => {
+            // Show/hide anchor nav
+            if (window.scrollY > 600) {
+                anchorNav.classList.add('visible');
+            } else {
+                anchorNav.classList.remove('visible');
+            }
+
+            // Show/hide sticky CTA
+            const stickyCta = document.getElementById('stickyCta');
+            if (window.scrollY > 1000) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+
+            // Update active anchor link
+            const sections = document.querySelectorAll('.section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            anchorLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        anchorLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Filter chips for moments
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                const moments = document.querySelectorAll('.moment-card');
+                
+                moments.forEach(moment => {
+                    if (filter === 'all' || moment.dataset.category === filter) {
+                        moment.style.display = 'block';
+                    } else {
+                        moment.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Value chips interaction
+        document.querySelectorAll('.value-chip').forEach(chip => {
+            chip.addEventListener('click', function() {
+                document.querySelectorAll('.value-chip').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const value = this.dataset.value;
+                document.querySelectorAll('.value-detail').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                document.getElementById('value-' + value).classList.add('active');
+            });
+        });
+
+        // Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const wasActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.accordion-item').forEach(i => {
+                i.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!wasActive) {
+                item.classList.add('active');
+            }
+        }
+
+        // Audio player simulation
+        function toggleAudio(btn) {
+            const isPlaying = btn.textContent === '⏸';
+            
+            if (isPlaying) {
+                btn.textContent = '▶';
+                btn.closest('.audio-player').querySelectorAll('.wave-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'paused';
+                });
+            } else {
+                btn.textContent = '⏸';
+                btn.closest('.audio-player').querySelectorAll('.wave-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'running';
+                });
+                
+                // Auto stop after duration
+                setTimeout(() => {
+                    btn.textContent = '▶';
+                    btn.closest('.audio-player').querySelectorAll('.wave-bar').forEach(bar => {
+                        bar.style.animationPlayState = 'paused';
+                    });
+                }, 30000);
+            }
+        }
+
+        // Modal functions
+        function openMomentModal(momentId) {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = 'Khoảnh khắc văn hóa';
+            modalBody.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800&h=400&fit=crop" 
+                     style="width: 100%; border-radius: 12px; margin-bottom: 1.5rem;" alt="Team Building">
+                <h3 style="margin-bottom: 1rem; color: var(--primary);">24 giờ Marathon Hack</h3>
+                <p style="color: var(--gray-light); line-height: 1.6; margin-bottom: 1rem;">
+                    Tháng 8/2024, toàn bộ đội R&D và Marketing tham gia hackathon 24 giờ không ngủ. 
+                    Mục tiêu: Tạo ra công thức sản phẩm mới đột phá.<br><br>
+                    
+                    Kết quả: 5 công thức hoàn chỉnh, trong đó 2 công thức đã được đưa vào sản xuất thử nghiệm. 
+                    Đặc biệt, công thức "Phở Hạnh Phúc Instant" từ team của bạn Thu Trang đã trở thành best seller!<br><br>
+                    
+                    <strong>Bằng chứng:</strong> Ảnh toàn đội lúc 3h sáng vẫn còn brainstorm, video demo sản phẩm, 
+                    và đặc biệt là doanh số 50,000 gói bán ra trong tháng đầu.
+                </p>
+                <div style="background: rgba(255, 107, 53, 0.1); padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <p style="color: var(--gray-light); font-size: 0.9rem; margin: 0;">
+                        📸 Ảnh thực tế từ sự kiện • 🎥 Video recap • 📊 Báo cáo kết quả
+                    </p>
+                </div>
+            `;
+            modal.classList.add('active');
+        }
+
+        function openProofModal() {
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = 'Bằng chứng minh bạch';
+            modalBody.innerHTML = `
+                <div style="background: rgba(255, 255, 255, 0.02); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--gray-border);">
+                    <h4 style="color: var(--primary); margin-bottom: 1rem;">📊 Dữ liệu OT trung bình 12 tháng</h4>
+                    <p style="color: var(--gray-light); line-height: 1.6;">
+                        Dựa trên hệ thống chấm công tự động:<br><br>
+                        • Trung bình: 2.1 giờ/người/tháng<br>
+                        • Cao nhất: 4.5 giờ (tháng 12 - mùa cao điểm)<br>
+                        • Thấp nhất: 0.8 giờ (tháng 7 - mùa thấp điểm)<br>
+                        • % nhân viên không OT trong tháng: 65%<br><br>
+                        
+                        <strong>Lưu ý:</strong> Mọi giờ OT đều được trả lương 150% theo luật lao động.
+                    </p>
+                </div>
+            `;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ESC key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        function openGallery(index) {
+            alert('Tính năng xem ảnh fullscreen đang phát triển. Ảnh #' + (index + 1));
+        }
+
+        function applyJob(jobId) {
+            alert('🎉 Cảm ơn bạn quan tâm!\n\nTính năng ứng tuyển trực tiếp đang được phát triển.\n\nHiện tại bạn có thể:\n✉️ Gửi CV qua email: hr@happyfood.vn\n💬 Nhắn tin trực tiếp qua trang công ty');
+        }
+
+        // Smooth reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
